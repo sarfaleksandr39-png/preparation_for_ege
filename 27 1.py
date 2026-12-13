@@ -18,24 +18,18 @@ def dist(t1, t2):
     x2, y2, m2 = t2
     return ((x2 - x1) ** 2 + (y2 - y1) ** 2) ** 0.5
 
-def dist1(t1, t2):
-    x1, y1, m1 = t1
-    x2, y2, m2 = t2
-    return ((x2 - x1) ** 2 + (y2 - y1) ** 2)
-
 def center(c):
     m = []
-    for i in c[:len(c) // 2 + 1]:
-        m.append([sum(dist1(i, j) for j in c), i])
+    for i in c:
+        m.append([sum(dist(i, j) for j in c), i])
     return min(m)[1]
 
 q = []
 w = []
+s = [center(A[0]), center(A[1]), center(A[2]), center(A[3])]
 for i in range(4):
     q += [dist(t, r) for t in A[i] for r in A[i] if t[2] == 'II' and r[2] == 'II']
-    w += [dist(center(A[i]), k) for k in A[i]]
+    w += [dist(s[i], k) for k in A[i]]
 print(max(q) * 10000, max(w) * 10000)
 
-
-'https://education.yandex.ru/ege/inf/task/35f6bf16-96c0-4402-9d69-00877320b41f'
     
